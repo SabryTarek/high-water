@@ -45,7 +45,7 @@ The tests confirm that:
 - depths never go negative, and measures never hold more than their capacity
 - the search is repeatable, stays within budget and reduces flooding
 
-Separately, cutting the time step to a quarter or less changed the flooded area by at most one square (100 m²) in the plans we checked.
+Separately, cutting the time step to a quarter or less changed the flooded area by at most one square (100 m²) in the plans I checked.
 
 ## Limits
 

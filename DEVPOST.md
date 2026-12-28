@@ -5,25 +5,27 @@ High Water
 Spend $300,000 on flood protection, run the storm, and see if your streets stay dry.
 
 # Inspiration
-When heavy rain hits paved streets, water collects in the low spots. Cities can add rain gardens, permeable paving and storage tanks, but budgets are limited and where they go matters. We wanted to make that trade-off something you can see and try.
+When heavy rain hits paved streets, water collects in the low spots. Cities can add rain gardens, permeable paving and storage tanks, but budgets are limited and where they go matters. I wanted to make that trade-off something you can see and try.
 
 # What it does
-High Water is a map of a small city district. You pick a storm, place flood measures within a $300,000 budget, and watch the water move and pool. The map prints the water depth on every flooded square. A table compares doing nothing, your plan, and the best plan found by a built-in search.
+High Water is a map of a small city district. You pick a storm, place flood measures within a $300,000 budget, and watch the water move and pool. The map prints the water depth on flooded squares. A table compares doing nothing, your plan, and the best plan found by a built-in search.
 
-In a 35 mm, one-hour storm, the best plan we found cut the flooded area from 4,900 m² to 1,400 m², or 71%. In a 75 mm storm, the same budget managed only 25%.
+In a 35 mm, one-hour storm, the best plan found cuts the flooded area from 4,900 m² to 1,400 m², or 71%. In a 75 mm storm, the best plan found for the same budget cuts it by only 25%.
 
-# How we built it
-It is a web page in plain JavaScript, with no libraries. Water flows between 10-metre squares using a published simplification of the shallow-water equations. The search tries 150 plans, each time replacing some of the measures that stored least for their cost.
+# How I built it
+It is a web page in plain JavaScript, with no libraries. Water flows between 10-metre squares using a published simplification of the shallow-water equations. The search tries 150 plans, each time replacing a few measures, usually those that stored least for their cost.
 
-# Challenges we ran into
-Our first version failed its own test: water on flat ground sloshed in a checkerboard pattern instead of settling. A published smoothing method fixed it.
+The page has no server code, accounts, cookies or data collection. A Content Security Policy allows only the page's own scripts and styles.
 
-Our first map had one large hollow, so only total storage mattered. Five separate hollows made placement matter too.
+# Challenges I ran into
+My first version failed its own test: water on flat ground sloshed in a checkerboard pattern instead of settling. A published smoothing method fixed it.
 
-# Accomplishments that we're proud of
+My first map had one large hollow, so only total storage mattered. Five separate hollows made placement matter too.
+
+# Accomplishments that I'm proud of
 Every drop is accounted for: the tests check that all the rain ends up on the surface, in the soil, in the drains or in storage. The map also works by keyboard.
 
-# What we learned
+# What I learned
 The same budget protects far less in a bigger storm, because the measures fill up.
 
 # Limitations
