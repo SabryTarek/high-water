@@ -1,0 +1,60 @@
+:root {
+  --land: #ecdca6; --road: #f8f3e2; --park: #c3cf98; --building: #6d6552;
+  --shallow: #b9dcea; --deep: #2f7fae; --ink: #17303d; --soft: #4d626c;
+  --mark: #a01d64; --paper: #fbfcfb; --line: #b8c4c6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; padding: 24px; max-width: 1360px; background: var(--paper); color: var(--ink);
+  font: 16px/1.45 "Gill Sans", "Gill Sans Nova", Cabin, Calibri, "Trebuchet MS", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin-bottom: 16px; }
+h1 { margin: 0; font: italic 600 34px/1.1 "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", serif; }
+p { margin: 0; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px; align-items: start; }
+.scroll { overflow-x: auto; border: 1px solid var(--ink); padding: 4px; background: #fff; }
+canvas { display: block; width: 100%; min-width: 620px; aspect-ratio: 3 / 2; cursor: crosshair; }
+.timeline { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.timeline input { flex: 1; min-width: 0; accent-color: var(--deep); }
+#clock { min-width: 9em; white-space: nowrap; }
+#status { min-height: 1.45em; margin-top: 8px; }
+.key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--soft); font-size: 14px; }
+.key i { display: inline-block; width: 16px; height: 12px; margin-right: 6px; border: 1px solid var(--line); vertical-align: -1px; }
+.k-road { background: var(--road); } .k-yard { background: var(--land); } .k-park { background: var(--park); }
+.k-building { background: var(--building); } .k-water { background: var(--deep); }
+.key .k-flood { border: 2px solid var(--deep); }
+.key .k-contour { height: 0; border: 0; border-top: 1px solid #94824a; vertical-align: 4px; }
+
+fieldset { margin: 0 0 16px; padding: 0; border: 0; }
+legend, caption { padding: 0; margin-bottom: 6px; font-weight: 600; text-align: left; }
+label { display: flex; align-items: baseline; gap: 8px; cursor: pointer; }
+input[type=radio] { accent-color: var(--mark); margin: 0; }
+#storms { display: flex; flex-wrap: wrap; gap: 0 20px; }
+#tools label { padding: 7px 0; border-top: 1px solid var(--line); }
+#tools label:last-child { border-bottom: 1px solid var(--line); }
+#tools span { white-space: nowrap; }
+#tools small { color: var(--soft); font-size: 14px; }
+#tools b { margin-left: auto; font-weight: 400; }
+.budget { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 7px 0 7px 12px; border-top: 1px solid var(--line); text-align: right; font-weight: 400; vertical-align: bottom; }
+th:first-child { padding-left: 0; text-align: left; }
+tbody th, tbody td { white-space: nowrap; }
+thead th { color: var(--soft); font-size: 14px; line-height: 1.2; border: 0; }
+.search { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.search p { color: var(--soft); font-size: 14px; }
+progress { display: block; width: 100%; height: 8px; accent-color: var(--mark); }
+button { padding: 8px 14px; border: 1px solid var(--ink); border-radius: 2px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
+button:hover { background: #e8eff1; }
+#play, #search { background: var(--mark); border-color: var(--mark); color: #fff; }
+#play { min-width: 7em; }
+#play:hover, #search:hover { background: #7f144e; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+[hidden] { display: none !important; }
+footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+footer p { max-width: 95ch; }
+a { color: inherit; }
+@media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { body { padding: 16px; } .timeline { flex-wrap: wrap; } .timeline input { flex-basis: 60%; } }

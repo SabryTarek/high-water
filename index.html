@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Spend a fixed budget on rain gardens, permeable paving and storage tanks, then see whether the streets still flood.">
+<title>High Water: street flood planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>High Water</h1>
+  <p>You have $300,000 to keep this district's streets dry. Choose what to build and where, then run the storm.</p>
+</header>
+<main>
+  <section class="chart" aria-label="District map">
+    <div class="scroll">
+      <canvas id="map" tabindex="0" role="application" aria-label="Map of the district, 24 by 16 squares. Arrow keys move, Enter builds, Delete removes." aria-describedby="status"></canvas>
+    </div>
+    <div class="timeline">
+      <button id="play" type="button">Run storm</button>
+      <input id="time" type="range" min="0" step="1" aria-label="Minutes since the rain began">
+      <output id="clock" for="time"></output>
+    </div>
+    <p id="status" role="status"></p>
+    <ul class="key">
+      <li><i class="k-road"></i>Road</li>
+      <li><i class="k-yard"></i>Yard</li>
+      <li><i class="k-park"></i>Park</li>
+      <li><i class="k-building"></i>Building</li>
+      <li><i class="k-water"></i>Water, depth in cm</li>
+      <li><i class="k-flood"></i>Flooded at any time (10 cm or more)</li>
+      <li><i class="k-contour"></i>Ground height, every 10 cm</li>
+    </ul>
+  </section>
+
+  <section class="desk" aria-label="Plan">
+    <fieldset id="storms"><legend>Storm, rain in one hour</legend></fieldset>
+    <fieldset id="tools"><legend>Build on the map</legend></fieldset>
+    <p class="budget"><span id="left"></span> <button id="clear" type="button">Clear my plan</button></p>
+
+    <table>
+      <caption>Results for this storm</caption>
+      <thead><tr><th scope="col">Show on map</th><th scope="col">Flooded (m²)</th><th scope="col">Deepest at a building (cm)</th><th scope="col">Spent</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+
+    <div class="search">
+      <button id="search" type="button">Find best plan</button>
+      <button id="adopt" type="button" hidden>Replace my plan with this</button>
+      <progress id="progress" max="1" value="0" hidden aria-label="Search progress"></progress>
+      <p>Tries 150 plans and keeps the one that floods least. It may miss a better one, so see if you can beat it.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>The district, costs and soak rates are illustrative, not a real place or a design tool. Each square is 10 by 10 metres, and no water leaves over the district's edge. <a href="https://doi.org/10.1016/j.jhydrol.2010.03.027">Flow method: Bates and others, 2010</a>.</p>
+</footer>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
