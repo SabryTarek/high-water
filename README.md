@@ -2,6 +2,8 @@
 
 You have $300,000 to keep a small district's streets dry. Place rain gardens, permeable paving and storage tanks on the map, run a storm, and see where water still pools. Then compare your plan with one found by search.
 
+**[Try it live](https://sabrytarek.github.io/high-water/)** · **[Watch the demo (80 seconds, captions, no sound)](https://sabrytarek.github.io/high-water/demo.mp4)**
+
 ![The planner showing a plan found by search](screenshot.png)
 
 ## Run it
