@@ -8,9 +8,15 @@ You have $300,000 to keep a small district's streets dry. Place rain gardens, pe
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder with `python3 -m http.server`. There is nothing to install.
+```sh
+git clone https://github.com/SabryTarek/high-water.git
+cd high-water
+node --test
+```
 
-Tests need Node: `node --test`
+Then open `index.html` in a browser. There is nothing to install, and only the tests need Node.
+
+Want to help? Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Results
 
@@ -59,3 +65,7 @@ The page is static: no server code, accounts, cookies, third-party scripts or da
 
 1. Bates, Horritt and Fewtrell (2010), *Journal of Hydrology* 387. [doi:10.1016/j.jhydrol.2010.03.027](https://doi.org/10.1016/j.jhydrol.2010.03.027)
 2. de Almeida, Bates, Freer and Souvignet (2012), *Water Resources Research* 48. [doi:10.1029/2011WR011570](https://doi.org/10.1029/2011WR011570)
+
+## License
+
+[MIT](LICENSE)
